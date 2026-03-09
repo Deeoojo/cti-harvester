@@ -1,0 +1,83 @@
+{
+  "categories": {
+    "Communication & Collaboration": [
+      "Microsoft Teams", "Slack", "Zoom", "Skype", "Webex", "Cisco Webex Meetings",
+      "WhatsApp", "Telegram", "Discord", "WeChat", "RingCentral", "GoToMeeting",
+      "VooV Meeting", "Loom", "Upwork"
+    ],
+    "Remote Access & VPN": [
+      "AnyDesk", "TeamViewer", "RustDesk", "SunloginClient", "Zoho Assist",
+      "OpenVPN Connect", "ExpressVPN", "AtlasVPN", "Proton VPN", "Bitdefender VPN",
+      "Cloudflare WARP", "AWS VPN Client", "WireGuard", "Twingate",
+      "Appgate SDP", "MobaXterm", "PuTTY", "WinSCP"
+    ],
+    "Security Tools": [
+      "Bitdefender Agent", "Sophos Endpoint Agent", "Microsoft Defender",
+      "Norton Security", "McAfee", "Wazuh Agent", "Rapid7 Insight Agent",
+      "Sentinel Agent", "Netskope Client", "Vanta Device Monitor",
+      "Tenable Nessus", "Burp Suite", "Wireshark", "Sysmon",
+      "RAV Endpoint Protection", "Core Security", "XProtect", "Scamio"
+    ],
+    "Browsers": [
+      "Google Chrome", "Mozilla Firefox", "Microsoft Edge", "Brave Browser",
+      "Opera GX", "Opera", "Safari", "Yandex Browser"
+    ],
+    "Development Tools": [
+      "Visual Studio Code", "Microsoft Visual Studio", "Git", "GitHub CLI",
+      "Docker", "Docker Desktop", "Node.js", "Python", "PyCharm",
+      "Postman", "MySQL Workbench", "pgAdmin", "DBeaver", "XAMPP",
+      "Cursor", "Sublime Text", "Notepad++", "Arduino IDE",
+      "VMware Workstation", "Oracle VirtualBox", "Windows Subsystem for Linux",
+      "Kubernetes", "AWS CLI", "Azure CLI", "Ollama"
+    ],
+    "Cloud & Storage": [
+      "Amazon WorkSpaces", "Google Drive", "Microsoft OneDrive", "Dropbox",
+      "Box", "MEGAsync", "Proton Drive", "OneDrive for Business"
+    ],
+    "Office & Productivity": [
+      "Microsoft Office", "Microsoft Excel", "Microsoft Word", "Microsoft Outlook",
+      "Microsoft PowerPoint", "Microsoft Access", "Microsoft OneNote",
+      "Microsoft Visio", "Microsoft Project", "LibreOffice", "WPS Office",
+      "Adobe Acrobat", "Adobe Acrobat Reader", "Foxit PDF Editor", "Foxit PDF Reader",
+      "Nitro Pro", "Notion", "Power BI Desktop", "Tableau"
+    ],
+    "Adobe Creative Suite": [
+      "Adobe Photoshop", "Adobe Illustrator", "Adobe Premiere Pro",
+      "Adobe After Effects", "Adobe InDesign", "Adobe Lightroom",
+      "Adobe Creative Cloud", "Adobe Media Encoder", "Adobe Genuine Service"
+    ],
+    "File Transfer & Compression": [
+      "WinRAR", "WinZip", "7-Zip", "TeraCopy", "Free Download Manager",
+      "Internet Download Manager", "EagleGet", "CoreFTP", "WinSCP", "balenaEtcher"
+    ],
+    "Media & Design": [
+      "VLC media player", "PotPlayer", "OBS Studio", "DaVinci Resolve",
+      "Audacity", "Blender", "SketchUp", "Wondershare Filmora",
+      "Canva", "CapCut", "Figma", "Maxon Cinema 4D"
+    ],
+    "Network & Monitoring": [
+      "PRTG Network Monitor", "Wireshark", "Npcap", "Advanced IP Scanner",
+      "Netskope Endpoint DLP", "DisplayLink"
+    ],
+    "Database": [
+      "MySQL Server", "PostgreSQL", "Microsoft SQL Server", "MongoDB",
+      "DBeaver", "pgAdmin", "MySQL Workbench"
+    ],
+    "Engineering & CAD": [
+      "AutoCAD", "Autodesk", "SOLIDWORKS", "EPLAN Platform",
+      "KiCad", "STM32CubeMX", "STM32CubeProgrammer", "LTspice",
+      "DipTrace", "FreeCAD", "PVsyst", "Ansys Motor-CAD"
+    ],
+    "Tech Stack": [
+      "Nginx", "Kong API Gateway", "Grafana", "AWS", "Google Cloud Platform",
+      "Netlify", "Vercel", "Akamai", "React Router", "jQuery",
+      "Lodash", "core-js", "lit-html", "lit-element", "Hammer.js"
+    ],
+    "Other Applications": [
+      "3CXPhone", "Action1 Agent", "JumpCloud Agent", "Power Automate",
+      "FingerTec Ingress", "LocalSend", "Unified Remote", "Monday.com",
+      "Asana", "ClickUp", "Figma Agent", "iTunes", "iCloud",
+      "Google Earth Pro", "Grammarly", "Zoom Workplace"
+    ]
+  }
+}

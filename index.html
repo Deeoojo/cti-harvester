@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTI Intel Harvester</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <div class="logo">
+    <div class="logo-mark">⬡</div>
+    <div>
+      <div class="logo-title">CTI Intel Harvester</div>
+      <div class="logo-sub">THREAT INTELLIGENCE AGGREGATION</div>
+    </div>
+  </div>
+
+  <div class="header-stats">
+    <div class="hstat">
+      <div class="hstat-val" id="stat-total">0</div>
+      <div class="hstat-lbl">Total</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val" style="color:var(--green)" id="stat-approved">0</div>
+      <div class="hstat-lbl">Approved</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val" style="color:var(--red)" id="stat-rejected">0</div>
+      <div class="hstat-lbl">Rejected</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val" style="color:var(--yellow)" id="stat-skipped">0</div>
+      <div class="hstat-lbl">Skipped</div>
+    </div>
+  </div>
+</header>
+
+<div id="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside id="sidebar">
+
+    <!-- API Key -->
+    <div class="sb-block">
+      <div class="sb-label">OpenAI API Key</div>
+      <div class="key-wrap">
+        <input type="password" id="api-key" class="key-input" placeholder="sk-..." autocomplete="off" />
+        <button class="key-eye" onclick="toggleKey()">👁</button>
+      </div>
+      <div class="key-note">Stored in memory only. Never written to disk or sent anywhere except OpenAI.</div>
+    </div>
+
+    <!-- Quick Add -->
+    <div class="sb-block">
+      <div class="sb-label">Quick Add Keyword</div>
+      <div class="qadd-row">
+        <input type="text" id="qadd-input" class="qadd-input" placeholder="e.g. SolarWinds..." />
+        <button class="qadd-btn" onclick="addQuickKeyword()">+ ADD</button>
+      </div>
+      <div class="qadd-tags" id="qadd-tags"></div>
+    </div>
+
+    <!-- Time Range -->
+    <div class="sb-block">
+      <div class="sb-label">Publication Time Range</div>
+      <div class="time-pills">
+        <button class="tpill" data-range="week"    onclick="setTimeRange(this)">7D</button>
+        <button class="tpill active" data-range="month"   onclick="setTimeRange(this)">30D</button>
+        <button class="tpill" data-range="3months" onclick="setTimeRange(this)">90D</button>
+        <button class="tpill" data-range="year"    onclick="setTimeRange(this)">1Y</button>
+        <button class="tpill" data-range=""        onclick="setTimeRange(this)">ALL</button>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="sb-block">
+      <div class="sb-label">Software Categories</div>
+      <div class="cat-row-actions">
+        <button class="tiny-btn" onclick="selectAllCats()">ALL</button>
+        <button class="tiny-btn" onclick="clearAllCats()">NONE</button>
+      </div>
+      <div class="cat-list" id="cat-list"></div>
+    </div>
+
+    <!-- Sources -->
+    <div class="sb-block">
+      <div class="sb-label">CTI Sources</div>
+      <div class="source-list" id="source-list"></div>
+    </div>
+
+    <!-- Max Results -->
+    <div class="sb-block">
+      <div class="sb-label">Results Per Batch</div>
+      <input type="number" id="max-results" class="num-input" value="3" min="1" max="10" />
+    </div>
+
+    <!-- Run -->
+    <div class="sb-block">
+      <button class="run-btn" id="run-btn" onclick="runSearch()">▶ EXECUTE SEARCH</button>
+    </div>
+
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div id="main">
+
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <div class="filter-tabs">
+        <button class="ftab active" data-filter="all"      onclick="setFilter(this)">ALL <span class="badge" id="cnt-all">0</span></button>
+        <button class="ftab"        data-filter="pending"  onclick="setFilter(this)">PENDING <span class="badge" id="cnt-pending">0</span></button>
+        <button class="ftab"        data-filter="approved" onclick="setFilter(this)">APPROVED <span class="badge" id="cnt-approved">0</span></button>
+        <button class="ftab"        data-filter="rejected" onclick="setFilter(this)">REJECTED <span class="badge" id="cnt-rejected">0</span></button>
+        <button class="ftab"        data-filter="skipped"  onclick="setFilter(this)">SKIPPED <span class="badge" id="cnt-skipped">0</span></button>
+      </div>
+      <div class="toolbar-right">
+        <button class="tb-btn" onclick="exportCSV()">⬇ EXPORT CSV</button>
+        <button class="tb-btn danger" onclick="clearSession()">✕ CLEAR SESSION</button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div id="prog-wrap">
+      <div class="prog-outer">
+        <div class="prog-inner" id="prog-bar"></div>
+      </div>
+      <div class="prog-txt" id="prog-txt">Initializing...</div>
+      <button class="prog-cancel" onclick="stopSearch()">STOP</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results">
+      <div class="idle-state" id="idle-state">
+        <div class="idle-icon">◈◈◈</div>
+        <div class="idle-title">AWAITING QUERY EXECUTION</div>
+        <div class="idle-sub">Configure parameters and hit Execute Search</div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
